@@ -1,0 +1,47 @@
+<div>
+  Status: {{ ws.connectionStatus() }}
+</div>
+<input
+  type="text"
+  [ngModel]="log()"
+  (ngModelChange)="log.set($event)"
+  placeholder="Enter log"
+/>
+
+<button (click)="analyze()" [disabled]="currentJob()?.loading">
+  Analyze
+</button>
+
+@if (currentJob()?.loading) {
+  <div>{{ currentJob()?.progress }}</div>
+}
+
+@if (currentJob()?.result) {
+
+  <div>
+
+    <h3>Parsed</h3>
+    <div>{{ currentJob()?.result?.parsed?.category }}</div>
+    <div>{{ currentJob()?.result?.parsed?.summary }}</div>
+
+    <h3>Root Cause</h3>
+    <div>{{ currentJob()?.result?.root_cause?.probable_cause }}</div>
+
+    <h3>Fixes</h3>
+
+    @for (fix of currentJob()?.result?.fixes?.fixes; track fix) {
+      <div>✅ {{ fix }}</div>
+    }
+
+    <div>
+      Priority:
+      {{ currentJob()?.result?.fixes?.priority }}
+    </div>
+
+    <div>
+      Effort:
+      {{ currentJob()?.result?.fixes?.estimated_effort }}
+    </div>
+
+  </div>
+}

@@ -1,0 +1,68 @@
+body {
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.loader-container {
+  text-align: center;
+}
+
+.cube-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  perspective: 800px;
+}
+
+.cube {
+  width: 60px;
+  height: 60px;
+  margin: 10px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateCube 2s linear infinite,
+             moveFlow 1s ease-in-out infinite;
+}
+
+.cube::before,
+.cube::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.cube::before {
+  transform: rotateY(90deg) translateZ(30px);
+}
+
+.cube::after {
+  transform: rotateX(90deg) translateZ(30px);
+}
+
+.cube {
+  background: linear-gradient(135deg, #22d3ee, #2563eb);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+@keyframes rotateCube {
+  0%   { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes moveFlow {
+  0%,100% { margin-left: 0px; }
+  50%     { margin-left: 25px; }
+}
+
+.status-text {
+  margin-top: 25px;
+  color: white;
+  font-size: 18px;
+}
